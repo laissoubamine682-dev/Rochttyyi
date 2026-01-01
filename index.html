@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>كل عام وأنتِ معي يا تفاحة قلبي</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #fff0f5, #ffe6ee);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Amiri', serif;
+    overflow: hidden;
+}
+
+/* النص */
+.container {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    max-width: 900px;
+    padding: 30px;
+    color: #4b2b3a;
+    backdrop-filter: blur(0); /* سيتم تعديلها تدريجيًا */
+}
+
+/* النصوص مخفية حتى الضغط على زر البداية */
+#mainText, #name, #subText, #audioBtn, #imageBtn {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 1s ease, transform 1s ease, backdrop-filter 1s ease;
+}
+
+#mainText { font-size: 3.2em; margin-bottom: 20px; }
+#name { font-size: 2em; margin-bottom: 25px; color: #b04a6f; }
+#subText { font-size: 1.5em; line-height: 1.9; }
+
+/* أزرار */
+#audioBtn, #imageBtn {
+    position: fixed;
+    bottom: 25px;
+    padding: 10px 18px;
+    border-radius: 30px;
+    border: none;
+    background: rgba(255,255,255,0.8);
+    font-family: 'Amiri', serif;
+    cursor: pointer;
+    z-index: 15;
+}
+
+/* زر البداية */
+#startBtn {
+    padding: 20px 40px;
+    font-size: 1.5em;
+    border-radius: 30px;
+    border: none;
+    background: #f3b6c5;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.5s ease;
+    animation: heartbeatBtn 1.5s infinite;
+}
+#startBtn:hover { transform: scale(1.1); }
+
+/* اهتزاز لطيف للزر */
+@keyframes heartbeatBtn {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* القلوب */
+.heart {
+    position: absolute;
+    font-size: 18px;
+    animation: float 6s infinite ease-in-out;
+    opacity: 0.6;
+    z-index: 1;
+}
+@keyframes float { from { transform: translateY(0); } to { transform: translateY(-120vh); } }
+
+/* الصورة الخاصة */
+#overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(255,240,245,0.85);
+    backdrop-filter: blur(8px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+}
+
+#overlayContent { text-align: center; animation: imageAppear 1.8s ease forwards; }
+#overlay img { max-width: 80%; max-height: 80%; border-radius: 20px; animation: heartbeat 3s infinite; }
+#overlayText { margin-top: 20px; font-size: 1.4em; color: #5a2d3a; line-height: 1.8; }
+
+/* الحركات */
+@keyframes fadeUp { from { opacity:0; transform:translateY(25px); } to { opacity:1; transform:translateY(0); } }
+@keyframes imageAppear { from {opacity:0; transform:scale(0.9);} to {opacity:1; transform:scale(1);} }
+@keyframes heartbeat {0%{transform:scale(1);}50%{transform:scale(1.03);}100%{transform:scale(1);}}
+
+/* شاشة البداية */
+#introScreen {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+    flex-direction: column;
+}
+
+#containerBlur {
+    backdrop-filter: blur(0px);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- شاشة البداية -->
+<div id="introScreen">
+    <button id="startBtn">اضغط هنا</button>
+</div>
+
+<div class="container" id="containerBlur">
+    <div id="mainText">كل عام وأنتِ معي يا تفاحة قلبي</div>
+    <div id="name">Rochty</div>
+    <div id="subText">
+        في بداية عامٍ جديد، لا أجد أمنية أصدق  
+        من أن تبقي معي ما حييت وبعد أن أفنى…  
+        يا هدوء حياتي وسكينة أيامي،  
+        يا مقيمة في القلب ومالكة له.  
+        <br><br>
+        أريدكِ معي ما دام في العمر امتداد،  
+        وما بقي للروح معنى في الدنيا والآخرة.  
+        <br><br>
+        نحبك بزااف يا كل سنيني وأيامي  
+        وبهجة حياتي وروشتي وحبوبتي الحلوة.
+    </div>
+</div>
+
+<!-- الموسيقى الأساسية -->
+<audio id="bgMusic" loop>
+    <source src="my_music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- أزرار التحكم -->
+<button id="audioBtn">تشغيل الموسيقى 🎵</button>
+<button id="imageBtn">اضغط هنا 🤍</button>
+<!-- صورة خاصة -->
+<div id="overlay" onclick="this.style.display='none'">
+    <div id="overlayContent">
+        <img src="special_image.jpg">
+        <div id="overlayText">
+            أنتِ المعنى..<br>
+            فهنا بدأت الحكاية<br>
+            وكل ما بعدها يقين يازيونتي أنت..
+        </div>
+    </div>
+</div>
+
+<script>
+const music = document.getElementById("bgMusic");
+const audioBtn = document.getElementById("audioBtn");
+let playing = false;
+
+/* زر الموسيقى */
+audioBtn.onclick = () => {
+    if (!playing) { music.play(); audioBtn.innerText="إيقاف الموسيقى 🔇"; } 
+    else { music.pause(); audioBtn.innerText="تشغيل الموسيقى 🎵"; } 
+    playing = !playing;
+};
+
+/* زر الصورة */
+document.getElementById("imageBtn").onclick = () => {
+    document.getElementById("overlay").style.display = "flex";
+};
+
+/* قلوب متحركة */
+for (let i=0;i<40;i++){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="🤍";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.top=Math.random()*100+"vh";
+    heart.style.animationDuration=(Math.random()*4+4)+"s";
+    document.body.appendChild(heart);
+}
+
+/* زر البداية */
+const startBtn = document.getElementById("startBtn");
+const containerBlur = document.getElementById("containerBlur");
+
+startBtn.onclick = () => {
+    document.getElementById("introScreen").style.display = "none";
+
+    // تشغيل الموسيقى فورًا
+    music.play(); 
+    playing = true;
+    audioBtn.innerText="إيقاف الموسيقى 🔇";
+
+    // إضافة تأثير ضباب خلف النصوص تدريجيًا
+    containerBlur.style.backdropFilter = "blur(6px)";
+
+    // إظهار النصوص تدريجيًا مع التسلسل
+    const texts = [document.getElementById("mainText"), document.getElementById("name"), document.getElementById("subText"), audioBtn, document.getElementById("imageBtn")];
+    texts.forEach((el, idx) => {
+        setTimeout(() => {
+            el.style.opacity = 1;
+            el.style.transform = "translateY(0)";
+        }, idx*1500);
+    });
+};
+</script>
+
+</body>
+</html>
